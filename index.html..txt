@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FIBRA UY — Revisión Rigurosa de Evidencia en Nutrición</title>
+  <meta name="description" content="Plataforma de revisión crítica de literatura científica en Nutrición y Metabolismo, Nutrición y Deporte y Nutrición y Microbiota." />
+  <style>
+    :root {
+      --navy: #0F2A4A;
+      --navy-dark: #08182C;
+      --coral: #E64833;
+      --coral-hover: #C83724;
+      --emerald: #1E8E6E;
+      --emerald-soft: #E5F5F0;
+      --bg: #F6F7F9;
+      --card: #FFFFFF;
+      --text: #1A2430;
+      --muted: #5A697B;
+      --border: #DCE3EC;
+      --radius: 12px;
+      --shadow: 0 4px 16px rgba(15, 42, 74, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 100%);
+      color: #FFFFFF;
+      padding: 1.75rem 1.25rem;
+      border-bottom: 4px solid var(--emerald);
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-badge {
+      background-color: var(--emerald);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 0.35rem 0.65rem;
+      border-radius: 6px;
+      letter-spacing: 0.05em;
+    }
+
+    .brand h1 {
+      font-size: 1.65rem;
+      letter-spacing: 0.02em;
+    }
+
+    .brand p {
+      font-size: 0.9rem;
+      color: #D6E2EF;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      padding: 0.6rem 1rem;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    button:active {
+      transform: scale(0.99);
+    }
+
+    .btn-coral {
+      background-color: var(--coral);
+      color: #FFFFFF;
+    }
+
+    .btn-coral:hover {
+      background-color: var(--coral-hover);
+    }
+
+    .btn-emerald {
+      background-color: var(--emerald);
+      color: #FFFFFF;
+    }
+
+    .btn-emerald:hover {
+      background-color: #167056;
+    }
+
+    .btn-outline-light {
+      background-color: rgba(255, 255, 255, 0.1);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+
+    .btn-outline-light:hover {
+      background-color: rgba(255, 255, 255, 0.18);
+    }
+
+    .btn-secondary {
+      background-color: #E9EFF5;
+      color: var(--navy);
+    }
+
+    .btn-secondary:hover {
+      background-color: #DCE5EF;
+    }
+
+    nav.tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background-color: rgba(255, 255, 255, 0.08);
+      color: #E2ECF7;
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+
+    .tab-btn.active {
+      background-color: #FFFFFF;
+      color: var(--navy);
+    }
+
+    main {
+      padding: 1.75rem 0 3rem;
+    }
+
+    .notice-banner {
+      background-color: var(--emerald-soft);
+      border-left: 4px solid var(--emerald);
+      color: var(--navy-dark);
+      padding: 0.9rem 1.1rem;
+      border-radius: 8px;
+      margin-bottom: 1.25rem;
+      font-size: 0.92rem;
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.85rem 1rem;
+      box-shadow: var(--shadow);
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .counter-text {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .filters-bar {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.5rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--text);
+      background-color: #FFFFFF;
+    }
+
+    .field textarea {
+      min-height: 85px;
+      resize: vertical;
+    }
+
+    .import-box {
+      background-color: #F8FAFC;
+      border: 1px dashed #B8C7D9;
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .import-box p {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-top: 0.35rem;
+    }
+
+    .cards-grid {
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    .ficha-card {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      box-shadow: var(--shadow);
+    }
+
+    .ficha-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .pill {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .pill-axis {
+      background-color: var(--navy);
+      color: #FFFFFF;
+    }
+
+    .pill-design {
+      background-color: var(--emerald-soft);
+      color: var(--emerald);
+    }
+
+    .pill-template {
+      background-color: #FDECE9;
+      color: var(--coral-hover);
+    }
+
+    .ficha-title {
+      font-size: 1.2rem;
+      color: var(--navy);
+      margin-bottom: 0.35rem;
+    }
+
+    .ficha-source {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    .ficha-sections {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1rem;
+    }
+
+    .ficha-box {
+      background-color: #F9FBFD;
+      border: 1px solid #E6EDF5;
+      border-radius: 8px;
+      padding: 0.8rem;
+    }
+
+    .ficha-box h4 {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--navy);
+      margin-bottom: 0.35rem;
+    }
+
+    .ficha-box p {
+      font-size: 0.9rem;
+    }
+
+    .ficha-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .comments-panel {
+      margin-top: 1rem;
+      padding-top: 0.9rem;
+      border-top: 1px dashed var(--border);
+    }
+
+    .comment-item {
+      background-color: #F7F9FC;
+      border-radius: 8px;
+      padding: 0.65rem 0.8rem;
+      margin-bottom: 0.55rem;
+      font-size: 0.88rem;
+    }
+
+    .comment-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+    }
+
+    .comment-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.6rem;
+    }
+
+    .comment-form input {
+      flex: 1 1 220px;
+      padding: 0.5rem 0.7rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.88rem;
+    }
+
+    .form-card,
+    .criteria-card {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .criteria-card h2,
+    .form-card h2 {
+      color: var(--navy);
+      margin-bottom: 0.75rem;
+      font-size: 1.3rem;
+    }
+
+    .criteria-card h3 {
+      color: var(--emerald);
+      margin: 1.1rem 0 0.4rem;
+      font-size: 1.05rem;
+    }
+
+    .criteria-card ul {
+      padding-left: 1.25rem;
+      font-size: 0.94rem;
+    }
+
+    .criteria-card li {
+      margin-bottom: 0.35rem;
+    }
+
+    .empty-state {
+      background-color: var(--card);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem 1rem;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="header-top">
+        <div class="brand">
+          <span class="brand-badge">EVIDENCIA</span>
+          <div>
+            <h1>FIBRA UY</h1>
+            <p>Revisión crítica de literatura científica en nutrición</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="btn-coral" id="btnGoCreate">+ Nueva ficha</button>
+          <button type="button" class="btn-outline-light" id="btnResetTemplates">Limpiar plantillas y empezar de cero</button>
+        </div>
+      </div>
+
+      <nav class="tabs" aria-label="Secciones principales">
+        <button type="button" class="tab-btn active" data-tab="fichas">Fichas de revisión</button>
+        <button type="button" class="tab-btn" data-tab="nueva">Publicar ficha</button>
+        <button type="button" class="tab-btn" data-tab="criterios">Criterios editoriales</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="notice-banner" id="statusBanner"></div>
+
+    <div class="toolbar-row">
+      <div class="counter-text" id="counterLabel">Mostrando 0 fichas</div>
+      <div class="toolbar-group">
+        <button type="button" class="btn-secondary" id="btnClearFilters">Limpiar filtros</button>
+        <button type="button" class="btn-secondary" id="btnExportJson">Exportar JSON</button>
+        <label class="btn-secondary" for="importBackupInput" style="padding:0.6rem 1rem;border-radius:8px;cursor:pointer;font-size:0.9rem;font-weight:600;">
+          Importar respaldo JSON
+        </label>
+        <input type="file" id="importBackupInput" accept="application/json,.json" class="hidden" />
+      </div>
+    </div>
+
+    <section id="section-fichas">
+      <div class="filters-bar">
+        <div class="field">
+          <label for="filterAxis">Eje temático</label>
+          <select id="filterAxis">
+            <option value="ALL">Todos los ejes</option>
+            <option value="Nutrición y Metabolismo">Nutrición y Metabolismo</option>
+            <option value="Nutrición y Deporte">Nutrición y Deporte</option>
+            <option value="Nutrición y Microbiota">Nutrición y Microbiota</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="filterDesign">Diseño de estudio</label>
+          <select id="filterDesign">
+            <option value="ALL">Todos los diseños</option>
+            <option value="Ensayo Clínico Aleatorizado">Ensayo Clínico Aleatorizado</option>
+            <option value="Revisión Sistemática / Metaanálisis">Revisión Sistemática / Metaanálisis</option>
+            <option value="Cohorte Prospectiva">Cohorte Prospectiva</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="filterSearch">Buscar palabra clave</label>
+          <input type="text" id="filterSearch" placeholder="Ej. glucemia, proteína, fibra, DOI..." />
+        </div>
+      </div>
+
+      <div class="cards-grid" id="fichasContainer"></div>
+    </section>
+
+    <section id="section-nueva" class="hidden">
+      <div class="form-card">
+        <h2>Cargar nueva ficha de revisión</h2>
+
+        <div class="import-box">
+          <label for="candidateJsonSelect">Autocompletar desde candidato JSON (opcional)</label>
+          <div style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;margin-top:0.4rem;">
+            <input type="file" id="candidateJsonFile" accept="application/json,.json" style="max-width:280px;" />
+            <select id="candidateJsonSelect" style="flex:1 1 260px;" disabled>
+              <option value="">Cargá un archivo candidatos_fibra_uy.json para elegir un paper...</option>
+            </select>
+          </div>
+          <p>Si cargás el JSON generado por el filtro de PubMed, podés seleccionar un candidato y precargar título, revista, año, cita/URL, eje y resumen base.</p>
+        </div>
+
+        <form id="fichaForm">
+          <div class="form-grid">
+            <div class="field">
+              <label for="inputAxis">Eje temático *</label>
+              <select id="inputAxis" required>
+                <option value="Nutrición y Metabolismo">Nutrición y Metabolismo</option>
+                <option value="Nutrición y Deporte">Nutrición y Deporte</option>
+                <option value="Nutrición y Microbiota">Nutrición y Microbiota</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="inputDesign">Diseño de estudio *</label>
+              <select id="inputDesign" required>
+                <option value="Ensayo Clínico Aleatorizado">Ensayo Clínico Aleatorizado</option>
+                <option value="Revisión Sistemática / Metaanálisis">Revisión Sistemática / Metaanálisis</option>
+                <option value="Cohorte Prospectiva">Cohorte Prospectiva</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="inputJournal">Revista científica *</label>
+              <input type="text" id="inputJournal" required placeholder="Ej. The American Journal of Clinical Nutrition" />
+            </div>
+
+            <div class="field">
+              <label for="inputYear">Año *</label>
+              <input type="number" id="inputYear" required min="1990" max="2030" value="2026" />
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="inputTitle">Título o tema de la revisión *</label>
+              <input type="text" id="inputTitle" required placeholder="Título claro y descriptivo del estudio" />
+            </div>
+
+            <div class="field">
+              <label for="inputCitation">Cita / DOI / Enlace *</label>
+              <input type="text" id="inputCitation" required placeholder="Ej. Apellido et al. (2026). DOI: 10.xxxx/xxxxx" />
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="inputSummary">Resumen en 1 minuto *</label>
+              <textarea id="inputSummary" required placeholder="Idea central y relevancia del hallazgo en pocas líneas..."></textarea>
+            </div>
+
+            <div class="field">
+              <label for="inputPico">Diseño PICO y muestra *</label>
+              <textarea id="inputPico" required placeholder="Población, intervención, comparador, desenlaces y duración..."></textarea>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="inputResults">Resultados principales *</label>
+              <textarea id="inputResults" required placeholder="Magnitud del efecto y biomarcadores o métricas clave..."></textarea>
+            </div>
+
+            <div class="field">
+              <label for="inputCritique">Lectura crítica y aplicación práctica *</label>
+              <textarea id="inputCritique" required placeholder="Fortalezas, limitaciones, sesgos y dónde aplica en la práctica..."></textarea>
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+            <button type="submit" class="btn-emerald">Guardar ficha en FIBRA UY</button>
+            <button type="button" class="btn-secondary" id="btnCancelForm">Volver a fichas</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section id="section-criterios" class="hidden">
+      <div class="criteria-card">
+        <h2>Criterios Editoriales de FIBRA UY</h2>
+        <p>Cada publicación de FIBRA UY prioriza evidencia en humanos, transparencia metodológica y claridad sobre los alcances reales de cada estudio.</p>
+
+        <h3>Ejes temáticos y revistas priorizadas</h3>
+        <ul>
+          <li><strong>Nutrición y Metabolismo:</strong> <em>The American Journal of Clinical Nutrition</em> (AJCN), <em>Clinical Nutrition</em>, <em>Diabetes Care</em>, <em>Nutrition Reviews</em> y revisiones <em>Cochrane</em>.</li>
+          <li><strong>Nutrición y Deporte:</strong> <em>Medicine &amp; Science in Sports &amp; Exercise</em> (MSSE), <em>Journal of Applied Physiology</em>, <em>International Journal of Sport Nutrition and Exercise Metabolism</em> y <em>Sports Medicine</em>.</li>
+          <li><strong>Nutrición y Microbiota:</strong> <em>Gut</em>, <em>Gastroenterology</em>, <em>Cell Host &amp; Microbe</em> (estudios clínicos) y <em>AJCN</em>.</li>
+        </ul>
+
+        <h3>Qué se excluye o se exige con rigor</h3>
+        <ul>
+          <li>Se excluyen estudios exclusivamente en modelos animales, cultivos <em>in vitro</em> o diseños observacionales débiles presentados como causalidad directa.</li>
+          <li>Se exige identificar población, comparador, magnitud del efecto, adherencia y limitaciones antes de recomendar cualquier aplicación práctica.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    FIBRA UY — Revisión crítica de literatura científica en nutrición (Metabolismo, Deporte y Microbiota).
+  </footer>
+
+  <script>
+    const STORAGE_KEY = "fibra_uy_fichas_v1";
+    const DRAFT_KEY = "fibra_uy_form_draft_v1";
+
+    const TEMPLATE_FICHAS = [
+      {
+        id: "tpl-metabolismo",
+        isTemplate: true,
+        axis: "Nutrición y Metabolismo",
+        design: "Ensayo Clínico Aleatorizado",
+        journal: "Plantilla de referencia — AJCN / Clinical Nutrition",
+        year: 2026,
+        title: "Plantilla de ficha: Intervención metabólica y respuesta glucémica/lipídica",
+        citation: "Completa aquí autores, año, revista y DOI del artículo verificado.",
+        summary: "Espacio destinado al resumen ejecutivo en 1 minuto: qué se evaluó y cuál fue el hallazgo central.",
+        pico: "P: Perfil de participantes y N. I: Intervención nutricional. C: Grupo control/comparador. O: Biomarcadores y duración.",
+        results: "Espacio para reportar cambios observados, magnitud del efecto y variabilidad interindividual.",
+        critique: "Espacio para evaluar sesgos, adherencia, comparador y alcances reales en consulta o plan alimentario.",
+        comments: [
+          {
+            author: "Nota editorial",
+            text: "Esta tarjeta es una plantilla de ejemplo. Reemplazala por tus propias fichas reales.",
+            date: "Plantilla"
+          }
+        ]
+      },
+      {
+        id: "tpl-deporte",
+        isTemplate: true,
+        axis: "Nutrición y Deporte",
+        design: "Revisión Sistemática / Metaanálisis",
+        journal: "Plantilla de referencia — MSSE / Sports Medicine",
+        year: 2026,
+        title: "Plantilla de ficha: Estrategia nutricional, rendimiento y recuperación",
+        citation: "Completa aquí autores, año, revista y DOI del artículo verificado.",
+        summary: "Espacio destinado al resumen en 1 minuto sobre rendimiento, adaptación o recuperación deportiva.",
+        pico: "P: Nivel de entrenamiento y N. I: Pauta/suplemento/estrategia. C: Placebo o pauta comparativa. O: Métricas de rendimiento.",
+        results: "Espacio para resumir efectos agrupados, consistencia entre estudios y diferencias por nivel del atleta.",
+        critique: "Espacio para analizar validez ecológica, protocolos de prueba y transferencia práctica al entrenamiento.",
+        comments: []
+      },
+      {
+        id: "tpl-microbiota",
+        isTemplate: true,
+        axis: "Nutrición y Microbiota",
+        design: "Cohorte Prospectiva",
+        journal: "Plantilla de referencia — Gut / Gastroenterology",
+        year: 2026,
+        title: "Plantilla de ficha: Fibra dietética, microbiota intestinal y desenlaces clínicos",
+        citation: "Completa aquí autores, año, revista y DOI del artículo verificado.",
+        summary: "Espacio destinado al resumen en 1 minuto vinculando dieta/microbiota con variables clínicas.",
+        pico: "P: Cohorte humana y seguimiento. I: Exposición a fibra/patrón alimentario. C: Categorías de ingesta. O: Desenlaces clínicos.",
+        results: "Espacio para reportar asociaciones ajustadas, metabolitos o biomarcadores y límites estadísticos.",
+        critique: "Espacio para distinguir asociación observacional de causalidad y evitar extrapolar datos en animales.",
+        comments: []
+      }
+    ];
+
+    function loadFichas() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(TEMPLATE_FICHAS));
+        return [...TEMPLATE_FICHAS];
+      }
+      try {
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [...TEMPLATE_FICHAS];
+      } catch {
+        return [...TEMPLATE_FICHAS];
+      }
+    }
+
+    function saveFichas(list) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    }
+
+    let fichas = loadFichas();
+    let loadedCandidates = [];
+
+    const sections = {
+      fichas: document.getElementById("section-fichas"),
+      nueva: document.getElementById("section-nueva"),
+      criterios: document.getElementById("section-criterios")
+    };
+
+    const tabButtons = document.querySelectorAll(".tab-btn");
+
+    function switchTab(tabName) {
+      Object.keys(sections).forEach((key) => {
+        sections[key].classList.toggle("hidden", key !== tabName);
+      });
+      tabButtons.forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tab === tabName);
+      });
+    }
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    document.getElementById("btnGoCreate").addEventListener("click", () => switchTab("nueva"));
+    document.getElementById("btnCancelForm").addEventListener("click", () => switchTab("fichas"));
+
+    function updateBanner() {
+      const banner = document.getElementById("statusBanner");
+      const hasTemplates = fichas.some((f) => f.isTemplate);
+      if (fichas.length === 0) {
+        banner.innerHTML = "<strong>Portal vacío y listo:</strong> Ya limpiaste las plantillas. Hacé clic en <em>\"+ Nueva ficha\"</em> o en <em>\"Publicar ficha\"</em> para cargar tu primera revisión real.";
+      } else if (hasTemplates) {
+        banner.innerHTML = "<strong>Modo plantilla activo:</strong> Las tarjetas iniciales son estructuras de ejemplo (una por cada eje) para que pruebes filtros, citas y debate. Podés vaciarlas en cualquier momento con <em>\"Limpiar plantillas y empezar de cero\"</em> y cargar tus revisiones reales.";
+      } else {
+        banner.innerHTML = `<strong>Fichas activas en tu navegador:</strong> Actualmente tenés ${fichas.length} ficha(s) cargada(s) en este navegador. Recordá usar <em>"Exportar JSON"</em> para guardar un respaldo.`;
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderFichas() {
+      updateBanner();
+      const container = document.getElementById("fichasContainer");
+      const counterLabel = document.getElementById("counterLabel");
+      const axisVal = document.getElementById("filterAxis").value;
+      const designVal = document.getElementById("filterDesign").value;
+      const searchVal = document.getElementById("filterSearch").value.trim().toLowerCase();
+
+      const filtered = fichas.filter((f) => {
+        const matchAxis = axisVal === "ALL" || f.axis === axisVal;
+        const matchDesign = designVal === "ALL" || f.design === designVal;
+        const blob = `${f.title} ${f.journal} ${f.citation} ${f.summary} ${f.pico} ${f.results} ${f.critique}`.toLowerCase();
+        const matchSearch = !searchVal || blob.includes(searchVal);
+        return matchAxis && matchDesign && matchSearch;
+      });
+
+      counterLabel.textContent = `Mostrando ${filtered.length} de ${fichas.length} ficha(s)`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="empty-state">No hay fichas que coincidan con los filtros seleccionados.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map((f) => {
+        const commentsHtml = (f.comments || []).map((c) => `
+          <div class="comment-item">
+            <div class="comment-meta">${escapeHtml(c.author)} · ${escapeHtml(c.date)}</div>
+            <div>${escapeHtml(c.text)}</div>
+          </div>
+        `).join("");
+
+        return `
+          <article class="ficha-card" data-id="${escapeHtml(f.id)}">
+            <div class="ficha-meta">
+              <span class="pill pill-axis">${escapeHtml(f.axis)}</span>
+              <span class="pill pill-design">${escapeHtml(f.design)}</span>
+              ${f.isTemplate ? `<span class="pill pill-template">Plantilla de ejemplo</span>` : ""}
+            </div>
+
+            <h3 class="ficha-title">${escapeHtml(f.title)}</h3>
+            <div class="ficha-source">${escapeHtml(f.journal)} (${escapeHtml(f.year)}) — ${escapeHtml(f.citation)}</div>
+
+            <div class="ficha-sections">
+              <div class="ficha-box">
+                <h4>Resumen en 1 minuto</h4>
+                <p>${escapeHtml(f.summary)}</p>
+              </div>
+              <div class="ficha-box">
+                <h4>Diseño PICO</h4>
+                <p>${escapeHtml(f.pico)}</p>
+              </div>
+              <div class="ficha-box">
+                <h4>Resultados principales</h4>
+                <p>${escapeHtml(f.results)}</p>
+              </div>
+              <div class="ficha-box">
+                <h4>Lectura crítica y práctica</h4>
+                <p>${escapeHtml(f.critique)}</p>
+              </div>
+            </div>
+
+            <div class="ficha-actions">
+              <button type="button" class="btn-secondary btn-copy-cite" data-cite="${escapeHtml(f.citation)}">Copiar cita</button>
+              <span style="font-size:0.84rem;color:var(--muted);">${(f.comments || []).length} comentario(s)</span>
+            </div>
+
+            <div class="comments-panel">
+              ${commentsHtml}
+              <form class="comment-form" data-ficha-id="${escapeHtml(f.id)}">
+                <input type="text" name="author" placeholder="Tu nombre o rol (opcional)" />
+                <input type="text" name="text" required placeholder="Sumá un aporte metodológico o pregunta sobre el estudio..." />
+                <button type="submit" class="btn-secondary">Comentar</button>
+              </form>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      container.querySelectorAll(".btn-copy-cite").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const textToCopy = btn.dataset.cite || "";
+          try {
+            await navigator.clipboard.writeText(textToCopy);
+            const old = btn.textContent;
+            btn.textContent = "Cita copiada";
+            setTimeout(() => { btn.textContent = old; }, 1500);
+          } catch {
+            alert("Cita: " + textToCopy);
+          }
+        });
+      });
+
+      container.querySelectorAll(".comment-form").forEach((form) => {
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const fichaId = form.dataset.fichaId;
+          const authorInput = form.querySelector('input[name="author"]');
+          const textInput = form.querySelector('input[name="text"]');
+          const text = textInput.value.trim();
+          if (!text) return;
+
+          const target = fichas.find((item) => item.id === fichaId);
+          if (!target) return;
+
+          target.comments = target.comments || [];
+          target.comments.push({
+            author: authorInput.value.trim() || "Colaborador FIBRA UY",
+            text,
+            date: new Date().toLocaleDateString("es-UY")
+          });
+
+          saveFichas(fichas);
+          renderFichas();
+        });
+      });
+    }
+
+    document.getElementById("filterAxis").addEventListener("change", renderFichas);
+    document.getElementById("filterDesign").addEventListener("change", renderFichas);
+    document.getElementById("filterSearch").addEventListener("input", renderFichas);
+
+    document.getElementById("btnClearFilters").addEventListener("click", () => {
+      document.getElementById("filterAxis").value = "ALL";
+      document.getElementById("filterDesign").value = "ALL";
+      document.getElementById("filterSearch").value = "";
+      renderFichas();
+    });
+
+    document.getElementById("btnResetTemplates").addEventListener("click", () => {
+      const confirmed = window.confirm("¿Querés vaciar las fichas actuales para empezar desde cero?");
+      if (!confirmed) return;
+      fichas = [];
+      saveFichas(fichas);
+      renderFichas();
+    });
+
+    document.getElementById("btnExportJson").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(fichas, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `fibra-uy-respaldo-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("importBackupInput").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || "[]"));
+          if (!Array.isArray(parsed)) {
+            alert("El archivo JSON debe contener una lista de fichas.");
+            return;
+          }
+          fichas = parsed;
+          saveFichas(fichas);
+          renderFichas();
+          alert("Respaldo importado correctamente.");
+        } catch {
+          alert("No se pudo leer el archivo JSON.");
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = "";
+    });
+
+    const formFieldsIds = [
+      "inputAxis",
+      "inputDesign",
+      "inputJournal",
+      "inputYear",
+      "inputTitle",
+      "inputCitation",
+      "inputSummary",
+      "inputPico",
+      "inputResults",
+      "inputCritique"
+    ];
+
+    function saveDraft() {
+      const draft = {};
+      formFieldsIds.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) draft[id] = el.value;
+      });
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+    }
+
+    function restoreDraft() {
+      const raw = localStorage.getItem(DRAFT_KEY);
+      if (!raw) return;
+      try {
+        const draft = JSON.parse(raw);
+        formFieldsIds.forEach((id) => {
+          const el = document.getElementById(id);
+          if (el && typeof draft[id] === "string" && draft[id].length > 0) {
+            el.value = draft[id];
+          }
+        });
+      } catch {}
+    }
+
+    formFieldsIds.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener("input", saveDraft);
+        el.addEventListener("change", saveDraft);
+      }
+    });
+
+    document.getElementById("candidateJsonFile").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      const selectEl = document.getElementById("candidateJsonSelect");
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(String(reader.result || "[]"));
+          if (!Array.isArray(data) || data.length === 0) {
+            alert("No se encontraron candidatos en ese archivo JSON.");
+            return;
+          }
+          loadedCandidates = data;
+          selectEl.disabled = false;
+          selectEl.innerHTML = `<option value="">Elegí un candidato (${data.length} disponibles)...</option>` + data.map((item, idx) => {
+            const label = `[${item.score_preliminar || "?"}/10] ${item.titulo || item.title || "Candidato"} (${item.revista || item.journal || ""})`;
+            return `<option value="${idx}">${escapeHtml(label.slice(0, 120))}</option>`;
+          }).join("");
+        } catch {
+          alert("El archivo JSON de candidatos no tiene un formato válido.");
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById("candidateJsonSelect").addEventListener("change", (e) => {
+      const idx = Number(e.target.value);
+      if (Number.isNaN(idx) || !loadedCandidates[idx]) return;
+      const cand = loadedCandidates[idx];
+
+      if (cand.eje) document.getElementById("inputAxis").value = cand.eje;
+      if (cand.diseno_detectado) {
+        const designSelect = document.getElementById("inputDesign");
+        const matched = Array.from(designSelect.options).find((opt) =>
+          opt.value.toLowerCase().includes(String(cand.diseno_detectado).toLowerCase().split(" ")[0])
+        );
+        if (matched) designSelect.value = matched.value;
+      }
+      document.getElementById("inputJournal").value = cand.revista || cand.journal || "";
+      document.getElementById("inputYear").value = cand.anio || cand.year || 2026;
+      document.getElementById("inputTitle").value = cand.titulo || cand.title || "";
+      document.getElementById("inputCitation").value = cand.url || cand.doi || (cand.pmid ? `PMID: ${cand.pmid}` : "");
+      if (cand.abstract_resumen) {
+        document.getElementById("inputSummary").value = String(cand.abstract_resumen).slice(0, 450);
+      }
+      saveDraft();
+    });
+
+    document.getElementById("fichaForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nuevaFicha = {
+        id: "ficha-" + Date.now(),
+        isTemplate: false,
+        axis: document.getElementById("inputAxis").value,
+        design: document.getElementById("inputDesign").value,
+        journal: document.getElementById("inputJournal").value.trim(),
+        year: Number(document.getElementById("inputYear").value) || 2026,
+        title: document.getElementById("inputTitle").value.trim(),
+        citation: document.getElementById("inputCitation").value.trim(),
+        summary: document.getElementById("inputSummary").value.trim(),
+        pico: document.getElementById("inputPico").value.trim(),
+        results: document.getElementById("inputResults").value.trim(),
+        critique: document.getElementById("inputCritique").value.trim(),
+        comments: []
+      };
+
+      fichas.unshift(nuevaFicha);
+      saveFichas(fichas);
+      localStorage.removeItem(DRAFT_KEY);
+      e.target.reset();
+      switchTab("fichas");
+      renderFichas();
+    });
+
+    restoreDraft();
+    renderFichas();
+  </script>
+</body>
+</html>
