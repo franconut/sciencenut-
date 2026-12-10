@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FIBRA UY — Revisión Rigurosa de Evidencia en Nutrición</title>
-  <meta name="description" content="Plataforma de revisión crítica de literatura científica en Nutrición y Metabolismo, Nutrición y Deporte y Nutrición y Microbiota." />
+  <title>CienciaNut — Revisión Rigurosa de Evidencia en Nutrición</title>
+  <meta name="description" content="Portal editorial de revisión crítica de literatura científica en Nutrición y Metabolismo, Nutrición y Deporte y Nutrición y Microbiota." />
   <style>
     :root {
       --navy: #0F2A4A;
@@ -78,7 +78,7 @@
     }
 
     .brand p {
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       color: #D6E2EF;
     }
 
@@ -158,6 +158,41 @@
     .tab-btn.active {
       background-color: #FFFFFF;
       color: var(--navy);
+    }
+
+    .axes-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 1rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .axes-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #B9CDE3;
+      margin-right: 0.25rem;
+    }
+
+    .axis-chip {
+      background-color: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .axis-chip.active {
+      background-color: var(--emerald);
+      border-color: var(--emerald);
+      color: #FFFFFF;
     }
 
     main {
@@ -430,7 +465,7 @@
     }
 
     .hidden {
-      display: none;
+      display: none !important;
     }
 
     footer {
@@ -448,33 +483,41 @@
         <div class="brand">
           <span class="brand-badge">EVIDENCIA</span>
           <div>
-            <h1>FIBRA UY</h1>
-            <p>Revisión crítica de literatura científica en nutrición</p>
+            <h1>CienciaNut</h1>
+            <p>Portal de revisión de evidencia en nutrición basado en fuentes científicas</p>
           </div>
         </div>
-        <div class="header-actions">
+        <div class="header-actions curator-only hidden" id="curatorHeaderActions">
           <button type="button" class="btn-coral" id="btnGoCreate">+ Nueva ficha</button>
           <button type="button" class="btn-outline-light" id="btnResetTemplates">Limpiar plantillas y empezar de cero</button>
         </div>
       </div>
 
       <nav class="tabs" aria-label="Secciones principales">
-        <button type="button" class="tab-btn active" data-tab="fichas">Fichas de revisión</button>
-        <button type="button" class="tab-btn" data-tab="nueva">Publicar ficha</button>
-        <button type="button" class="tab-btn" data-tab="criterios">Criterios editoriales</button>
+        <button type="button" class="tab-btn active" data-tab="fichas">Publicaciones y revisiones</button>
+        <button type="button" class="tab-btn curator-only hidden" id="tabNueva" data-tab="nueva">Publicar ficha</button>
+        <button type="button" class="tab-btn" data-tab="criterios">Ejes y criterios editoriales</button>
       </nav>
+
+      <div class="axes-strip" role="group" aria-label="Acceso rápido por eje temático">
+        <span class="axes-label">Ejes:</span>
+        <button type="button" class="axis-chip active" data-axis="ALL">Todos</button>
+        <button type="button" class="axis-chip" data-axis="Nutrición y Metabolismo">Nutrición y Metabolismo</button>
+        <button type="button" class="axis-chip" data-axis="Nutrición y Deporte">Nutrición y Deporte</button>
+        <button type="button" class="axis-chip" data-axis="Nutrición y Microbiota">Nutrición y Microbiota</button>
+      </div>
     </div>
   </header>
 
   <main class="container">
-    <div class="notice-banner" id="statusBanner"></div>
+    <div class="notice-banner curator-only hidden" id="statusBanner"></div>
 
     <div class="toolbar-row">
-      <div class="counter-text" id="counterLabel">Mostrando 0 fichas</div>
+      <div class="counter-text" id="counterLabel">Mostrando 0 publicaciones</div>
       <div class="toolbar-group">
         <button type="button" class="btn-secondary" id="btnClearFilters">Limpiar filtros</button>
-        <button type="button" class="btn-secondary" id="btnExportJson">Exportar JSON</button>
-        <label class="btn-secondary" for="importBackupInput" style="padding:0.6rem 1rem;border-radius:8px;cursor:pointer;font-size:0.9rem;font-weight:600;">
+        <button type="button" class="btn-secondary curator-only hidden" id="btnExportJson">Exportar JSON</button>
+        <label class="btn-secondary curator-only hidden" for="importBackupInput" style="padding:0.6rem 1rem;border-radius:8px;cursor:pointer;font-size:0.9rem;font-weight:600;">
           Importar respaldo JSON
         </label>
         <input type="file" id="importBackupInput" accept="application/json,.json" class="hidden" />
@@ -514,7 +557,7 @@
 
     <section id="section-nueva" class="hidden">
       <div class="form-card">
-        <h2>Cargar nueva ficha de revisión</h2>
+        <h2>Cargar nueva ficha de revisión (modo editor)</h2>
 
         <div class="import-box">
           <label for="candidateJsonSelect">Autocompletar desde candidato JSON (opcional)</label>
@@ -595,8 +638,8 @@
           </div>
 
           <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
-            <button type="submit" class="btn-emerald">Guardar ficha en FIBRA UY</button>
-            <button type="button" class="btn-secondary" id="btnCancelForm">Volver a fichas</button>
+            <button type="submit" class="btn-emerald">Guardar ficha en CienciaNut</button>
+            <button type="button" class="btn-secondary" id="btnCancelForm">Volver a publicaciones</button>
           </div>
         </form>
       </div>
@@ -604,8 +647,8 @@
 
     <section id="section-criterios" class="hidden">
       <div class="criteria-card">
-        <h2>Criterios Editoriales de FIBRA UY</h2>
-        <p>Cada publicación de FIBRA UY prioriza evidencia en humanos, transparencia metodológica y claridad sobre los alcances reales de cada estudio.</p>
+        <h2>Ejes Temáticos y Criterios Editoriales de CienciaNut</h2>
+        <p>Cada publicación de CienciaNut es curada a partir de fuentes científicas seleccionadas, priorizando evidencia en humanos, transparencia metodológica y claridad sobre los alcances reales de cada estudio.</p>
 
         <h3>Ejes temáticos y revistas priorizadas</h3>
         <ul>
@@ -624,12 +667,10 @@
   </main>
 
   <footer>
-    FIBRA UY — Revisión crítica de literatura científica en nutrición (Metabolismo, Deporte y Microbiota).
-  </footer>
-
-  <script>
-    const STORAGE_KEY = "fibra_uy_fichas_v1";
-    const DRAFT_KEY = "fibra_uy_form_draft_v1";
+    CienciaNut — Revisión crítica de literatura científica en nutrición (Metabolismo, Deporte y Microbiota).
+  </footer><script>
+    const STORAGE_KEY = "ciencianut_fichas_v1";
+    const DRAFT_KEY = "ciencianut_form_draft_v1";
 
     const TEMPLATE_FICHAS = [
       {
@@ -645,13 +686,7 @@
         pico: "P: Perfil de participantes y N. I: Intervención nutricional. C: Grupo control/comparador. O: Biomarcadores y duración.",
         results: "Espacio para reportar cambios observados, magnitud del efecto y variabilidad interindividual.",
         critique: "Espacio para evaluar sesgos, adherencia, comparador y alcances reales en consulta o plan alimentario.",
-        comments: [
-          {
-            author: "Nota editorial",
-            text: "Esta tarjeta es una plantilla de ejemplo. Reemplazala por tus propias fichas reales.",
-            date: "Plantilla"
-          }
-        ]
+        comments: []
       },
       {
         id: "tpl-deporte",
@@ -685,6 +720,33 @@
       }
     ];
 
+    function isCuratorModeEnabled() {
+      const params = new URLSearchParams(window.location.search);
+      return params.get("editor") === "1" || window.location.hash === "#editor";
+    }
+
+    let curatorMode = isCuratorModeEnabled();
+
+    function applyCuratorVisibility() {
+      document.querySelectorAll(".curator-only").forEach((el) => {
+        el.classList.toggle("hidden", !curatorMode);
+      });
+      if (!curatorMode) {
+        const activeTab = document.querySelector(".tab-btn.active");
+        if (activeTab && activeTab.dataset.tab === "nueva") {
+          switchTab("fichas");
+        }
+      }
+    }
+
+    // Podés llamar activarModoCurador() desde la consola del navegador o abrir ?editor=1
+    window.activarModoCurador = function (enable = true) {
+      curatorMode = Boolean(enable);
+      applyCuratorVisibility();
+      renderFichas();
+      return curatorMode ? "Modo curador activado en esta pestaña." : "Modo curador oculto.";
+    };
+
     function loadFichas() {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) {
@@ -715,6 +777,9 @@
     const tabButtons = document.querySelectorAll(".tab-btn");
 
     function switchTab(tabName) {
+      if (tabName === "nueva" && !curatorMode) {
+        tabName = "fichas";
+      }
       Object.keys(sections).forEach((key) => {
         sections[key].classList.toggle("hidden", key !== tabName);
       });
@@ -730,15 +795,31 @@
     document.getElementById("btnGoCreate").addEventListener("click", () => switchTab("nueva"));
     document.getElementById("btnCancelForm").addEventListener("click", () => switchTab("fichas"));
 
+    function syncAxisChips(selectedAxis) {
+      document.querySelectorAll(".axis-chip").forEach((chip) => {
+        chip.classList.toggle("active", chip.dataset.axis === selectedAxis);
+      });
+    }
+
+    document.querySelectorAll(".axis-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const axis = chip.dataset.axis;
+        document.getElementById("filterAxis").value = axis;
+        switchTab("fichas");
+        renderFichas();
+      });
+    });
+
     function updateBanner() {
       const banner = document.getElementById("statusBanner");
+      if (!curatorMode) return;
       const hasTemplates = fichas.some((f) => f.isTemplate);
       if (fichas.length === 0) {
-        banner.innerHTML = "<strong>Portal vacío y listo:</strong> Ya limpiaste las plantillas. Hacé clic en <em>\"+ Nueva ficha\"</em> o en <em>\"Publicar ficha\"</em> para cargar tu primera revisión real.";
+        banner.innerHTML = "<strong>Modo curador — Portal vacío:</strong> Ya limpiaste las plantillas. Usá <em>\"+ Nueva ficha\"</em> para cargar tu primera revisión real.";
       } else if (hasTemplates) {
-        banner.innerHTML = "<strong>Modo plantilla activo:</strong> Las tarjetas iniciales son estructuras de ejemplo (una por cada eje) para que pruebes filtros, citas y debate. Podés vaciarlas en cualquier momento con <em>\"Limpiar plantillas y empezar de cero\"</em> y cargar tus revisiones reales.";
+        banner.innerHTML = "<strong>Modo curador — Plantillas activas:</strong> Vacialas con <em>\"Limpiar plantillas y empezar de cero\"</em> cuando cargues tus revisiones reales.";
       } else {
-        banner.innerHTML = `<strong>Fichas activas en tu navegador:</strong> Actualmente tenés ${fichas.length} ficha(s) cargada(s) en este navegador. Recordá usar <em>"Exportar JSON"</em> para guardar un respaldo.`;
+        banner.innerHTML = `<strong>Modo curador:</strong> Tenés ${fichas.length} ficha(s) cargada(s) en este navegador. Recordá usar <em>"Exportar JSON"</em> para respaldarlas.`;
       }
     }
 
@@ -758,6 +839,8 @@
       const designVal = document.getElementById("filterDesign").value;
       const searchVal = document.getElementById("filterSearch").value.trim().toLowerCase();
 
+      syncAxisChips(axisVal);
+
       const filtered = fichas.filter((f) => {
         const matchAxis = axisVal === "ALL" || f.axis === axisVal;
         const matchDesign = designVal === "ALL" || f.design === designVal;
@@ -766,14 +849,15 @@
         return matchAxis && matchDesign && matchSearch;
       });
 
-      counterLabel.textContent = `Mostrando ${filtered.length} de ${fichas.length} ficha(s)`;
+      counterLabel.textContent = `Mostrando ${filtered.length} de ${fichas.length} publicación(es)`;
 
       if (filtered.length === 0) {
-        container.innerHTML = `<div class="empty-state">No hay fichas que coincidan con los filtros seleccionados.</div>`;
+        container.innerHTML = `<div class="empty-state">No hay publicaciones que coincidan con los filtros seleccionados.</div>`;
         return;
       }
 
       container.innerHTML = filtered.map((f) => {
+        const showTemplatePill = curatorMode && f.isTemplate;
         const commentsHtml = (f.comments || []).map((c) => `
           <div class="comment-item">
             <div class="comment-meta">${escapeHtml(c.author)} · ${escapeHtml(c.date)}</div>
@@ -786,7 +870,7 @@
             <div class="ficha-meta">
               <span class="pill pill-axis">${escapeHtml(f.axis)}</span>
               <span class="pill pill-design">${escapeHtml(f.design)}</span>
-              ${f.isTemplate ? `<span class="pill pill-template">Plantilla de ejemplo</span>` : ""}
+              ${showTemplatePill ? `<span class="pill pill-template">Plantilla de ejemplo</span>` : ""}
             </div>
 
             <h3 class="ficha-title">${escapeHtml(f.title)}</h3>
@@ -856,7 +940,7 @@
 
           target.comments = target.comments || [];
           target.comments.push({
-            author: authorInput.value.trim() || "Colaborador FIBRA UY",
+            author: authorInput.value.trim() || "Colaborador CienciaNut",
             text,
             date: new Date().toLocaleDateString("es-UY")
           });
@@ -891,7 +975,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `fibra-uy-respaldo-${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `ciencianut-respaldo-${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
       URL.revokeObjectURL(url);
     });
@@ -965,25 +1049,33 @@
 
     document.getElementById("candidateJsonFile").addEventListener("change", (e) => {
       const file = e.target.files && e.target.files[0];
-      const selectEl = document.getElementById("candidateJsonSelect");
+      const select = document.getElementById("candidateJsonSelect");
       if (!file) return;
 
       const reader = new FileReader();
       reader.onload = () => {
         try {
-          const data = JSON.parse(String(reader.result || "[]"));
-          if (!Array.isArray(data) || data.length === 0) {
-            alert("No se encontraron candidatos en ese archivo JSON.");
-            return;
-          }
-          loadedCandidates = data;
-          selectEl.disabled = false;
-          selectEl.innerHTML = `<option value="">Elegí un candidato (${data.length} disponibles)...</option>` + data.map((item, idx) => {
-            const label = `[${item.score_preliminar || "?"}/10] ${item.titulo || item.title || "Candidato"} (${item.revista || item.journal || ""})`;
-            return `<option value="${idx}">${escapeHtml(label.slice(0, 120))}</option>`;
-          }).join("");
+          const parsed = JSON.parse(String(reader.result || "[]"));
+          const items = Array.isArray(parsed)
+            ? parsed
+            : Array.isArray(parsed.candidatos)
+              ? parsed.candidatos
+              : Array.isArray(parsed.items)
+                ? parsed.items
+                : [];
+
+          loadedCandidates = items;
+          select.innerHTML = `<option value="">Seleccioná un candidato (${items.length} encontrados)...</option>`;
+          items.forEach((item, idx) => {
+            const label = item.title || item.titulo || `Candidato #${idx + 1}`;
+            const opt = document.createElement("option");
+            opt.value = String(idx);
+            opt.textContent = label.slice(0, 110);
+            select.appendChild(opt);
+          });
+          select.disabled = items.length === 0;
         } catch {
-          alert("El archivo JSON de candidatos no tiene un formato válido.");
+          alert("No se pudo leer el archivo JSON de candidatos.");
         }
       };
       reader.readAsText(file);
@@ -991,30 +1083,33 @@
 
     document.getElementById("candidateJsonSelect").addEventListener("change", (e) => {
       const idx = Number(e.target.value);
-      if (Number.isNaN(idx) || !loadedCandidates[idx]) return;
-      const cand = loadedCandidates[idx];
+      const item = loadedCandidates[idx];
+      if (!item) return;
 
-      if (cand.eje) document.getElementById("inputAxis").value = cand.eje;
-      if (cand.diseno_detectado) {
-        const designSelect = document.getElementById("inputDesign");
-        const matched = Array.from(designSelect.options).find((opt) =>
-          opt.value.toLowerCase().includes(String(cand.diseno_detectado).toLowerCase().split(" ")[0])
-        );
-        if (matched) designSelect.value = matched.value;
-      }
-      document.getElementById("inputJournal").value = cand.revista || cand.journal || "";
-      document.getElementById("inputYear").value = cand.anio || cand.year || 2026;
-      document.getElementById("inputTitle").value = cand.titulo || cand.title || "";
-      document.getElementById("inputCitation").value = cand.url || cand.doi || (cand.pmid ? `PMID: ${cand.pmid}` : "");
-      if (cand.abstract_resumen) {
-        document.getElementById("inputSummary").value = String(cand.abstract_resumen).slice(0, 450);
-      }
+      const axisMap = {
+        metabolismo: "Nutrición y Metabolismo",
+        deporte: "Nutrición y Deporte",
+        microbiota: "Nutrición y Microbiota"
+      };
+      const rawAxis = String(item.axis || item.eje || "").toLowerCase();
+      if (rawAxis.includes("deporte")) document.getElementById("inputAxis").value = axisMap.deporte;
+      else if (rawAxis.includes("microbiota")) document.getElementById("inputAxis").value = axisMap.microbiota;
+      else if (rawAxis.includes("metabolismo")) document.getElementById("inputAxis").value = axisMap.metabolismo;
+
+      if (item.journal || item.revista) document.getElementById("inputJournal").value = item.journal || item.revista;
+      if (item.year || item.anio || item.año) document.getElementById("inputYear").value = item.year || item.anio || item.año;
+      if (item.title || item.titulo) document.getElementById("inputTitle").value = item.title || item.titulo;
+      if (item.citation || item.doi || item.url) document.getElementById("inputCitation").value = item.citation || item.doi || item.url;
+      if (item.summary || item.resumen || item.abstract) document.getElementById("inputSummary").value = item.summary || item.resumen || item.abstract;
+
       saveDraft();
     });
 
     document.getElementById("fichaForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      const nuevaFicha = {
+      if (!curatorMode) return;
+
+      const newFicha = {
         id: "ficha-" + Date.now(),
         isTemplate: false,
         axis: document.getElementById("inputAxis").value,
@@ -1030,14 +1125,16 @@
         comments: []
       };
 
-      fichas.unshift(nuevaFicha);
+      fichas = [newFicha, ...fichas];
       saveFichas(fichas);
       localStorage.removeItem(DRAFT_KEY);
       e.target.reset();
+      document.getElementById("inputYear").value = "2026";
       switchTab("fichas");
       renderFichas();
     });
 
+    applyCuratorVisibility();
     restoreDraft();
     renderFichas();
   </script>
